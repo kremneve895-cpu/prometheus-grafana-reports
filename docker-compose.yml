@@ -1,3 +1,5 @@
+
+
 services:
   prometheus:
     image: prom/prometheus:v3.8.0
@@ -25,8 +27,20 @@ services:
     networks:
       - mon
 
+  grafana:
+    image: grafana/grafana:13.3
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana-data:/var/lib/grafana
+    networks:
+      - mon
+
 volumes:
   prometheus-data:
+  grafana-data:
 
 networks:
   mon:
+
